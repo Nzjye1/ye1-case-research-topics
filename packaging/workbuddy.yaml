@@ -1,0 +1,6 @@
+display_name_en: "Ye1 Clinical Research Topic Planner"
+description_en: "When selected, start from a case summary or field names alone. Help clinicians decide what to study first, which questions belong together, what needs checking and how many papers the evidence supports."
+author: "Ye1"
+examples_zh:
+  - "科里有一批腕部骨折的病人，出院时测过握力，有些人三个月回来又测过。还有一张复工登记表。"
+  - "同事在写这批患者的住院结局，我有出院后的随访记录，值得单独做吗？"

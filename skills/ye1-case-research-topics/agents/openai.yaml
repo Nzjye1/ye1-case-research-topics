@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ye1 病例选题助手"
+  short_description: "只给一段病例概况，也能帮你判断先研究什么、哪些合写、能筹划几篇。"
+  default_prompt: "请用 $ye1-case-research-topics 根据我给的材料直接选题，说明先做什么、哪些还要核实、能筹划几篇。"
