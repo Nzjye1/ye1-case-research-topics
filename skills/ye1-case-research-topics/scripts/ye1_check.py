@@ -10,7 +10,6 @@ import sys
 import tempfile
 import time
 from urllib.request import HTTPRedirectHandler, Request, build_opener
-from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://www.ye1aikeyan.cn/ye1/"
@@ -28,7 +27,7 @@ ENTRIES = {GH: "https://github.com/" + GH,
            HUB: "https://skillhub.cn/skills/" + HUB[1:]}
 RAW = "https://raw.githubusercontent.com/" + GH + "/main/"
 HUB_API = "https://api.skillhub.cn/api/v1/skills/" + PRODUCT
-PREFERENCES = ("checks", "reminders", "recommendations")
+PREFERENCES = ("checks", "reminders")
 
 
 def require(ok):
@@ -139,8 +138,6 @@ def cached(key, loader, validator, asked):
             require(data["revision"] >= previous["revision"])
             if data["revision"] == previous["revision"]:
                 require(data == previous)
-            if "catalog_revision" in data and type(previous.get("catalog_revision")) is int:
-                require(data["catalog_revision"] >= previous["catalog_revision"])
     except (ValueError, TypeError, KeyError, AttributeError, OSError, HTTPException, RecursionError):
         # Do not replace a validated snapshot with a failed response.
         old["failed"] = time.time()
@@ -199,7 +196,6 @@ def check_base(data):
 
 def check_manifest(data):
     check_base(data)
-    require(type(data["catalog_revision"]) is int and data["catalog_revision"] > 0)
     require(isinstance(data["releases"], list))
     seen = set()
     for row in data["releases"]:
@@ -212,43 +208,9 @@ def check_manifest(data):
             validate_release(row, key[-1])
 
 
-def public_link(url):
-    p = urlsplit(url)
-    require(p.scheme == "https" and p.netloc in ("www.ye1aikeyan.cn", "github.com", "skillhub.cn"))
-    if p.netloc == "github.com":
-        require(p.path.startswith("/" + OWNER + "/"))
-    if p.netloc == "skillhub.cn":
-        require(p.path.startswith("/skills/" + PUBLISHER + "/"))
-
-
-def check_catalog(data, revision):
-    check_base(data)
-    require(data["revision"] == revision and isinstance(data["products"], list))
-    seen = set()
-    for p in data["products"]:
-        key = (p["id"], p["edition"])
-        require(key not in seen and re.fullmatch("ye1-[a-z0-9-]+", key[0]))
-        seen.add(key)
-        for k in ("name", "fit", "value", "limit", "edition"):
-            printable(p[k])
-        require(p["access"] in ("free", "paid"))
-        for k in ("page", "obtain", "evidence"):
-            public_link(p[k])
-        if p.get("detail") is not None:
-            require(re.fullmatch(r"products/ye1-[a-z0-9-]+\.md", p["detail"]))
-        for s in p.get("sources", []):
-            public_link(s["entry"])
-
-
-def website(source, catalog, asked):
+def website(source, asked):
     manifest, at, hit = cached("versions", lambda: json.loads(fetch(SITE + "versions.json")),
                                check_manifest, asked)
-    if catalog:
-        rev = manifest["catalog_revision"]
-        data, _, _ = cached("products", lambda: json.loads(fetch(SITE + "products.json")),
-                            lambda x: check_catalog(x, rev), asked)
-        return {"status": "catalog", "revision": rev, "as_of": data["as_of"],
-                "products": data["products"]}, at, hit
     key = (PRODUCT, "base", "skill", SOURCES[source], source)
     for row in manifest["releases"]:
         if tuple(row[k] for k in ("id", "edition", "component", "channel", "source")) == key:
@@ -270,22 +232,15 @@ def run(args):
     source = args.source
     if args.offline or not args.online:
         return dict(result, status="offline")
-    if args.catalog:
-        if not prefs["recommendations"] or not args.site:
-            return dict(result, status="disabled")
-    else:
-        if not prefs["checks"] or (not args.asked and not prefs["reminders"]):
-            return dict(result, status="disabled")
-        if source not in SOURCES:
-            return dict(result, reason="source_unconfirmed")
+    if not args.asked and not (prefs["checks"] and prefs["reminders"]):
+        return dict(result, status="disabled")
+    if source not in SOURCES:
+        return dict(result, reason="source_unconfirmed")
     try:
-        if not args.catalog:
-            local = header((ROOT / "SKILL.md").read_text(encoding="utf-8"))
-            result.update(installed=local, channel=SOURCES[source], source=source)
+        local = header((ROOT / "SKILL.md").read_text(encoding="utf-8"))
+        result.update(installed=local, channel=SOURCES[source], source=source)
         if args.site:
-            row, at, hit = website(source, args.catalog, args.asked)
-            if args.catalog:
-                return row
+            row, at, hit = website(source, args.asked)
         else:
             row, at, hit = cached(PRODUCT + "-" + SOURCES[source], lambda: public_release(source),
                                   lambda r: validate_release(r, source), args.asked)
@@ -302,9 +257,8 @@ def run(args):
         reminder = PRODUCT + "-base-skill-" + SOURCES[source] + "-notice"
         if args.asked:
             result["requested"] = True
-            if row["impact"] == "normal":
-                result["notice_saved"] = write(reminder, {"version": new})
-        elif prefs["reminders"] and (row["impact"] == "important" or read(reminder).get("version") != new):
+            result["notice_saved"] = write(reminder, {"version": new})
+        elif read(reminder).get("version") != new:
             result.update(notify=True, notice_saved=write(reminder, {"version": new}))
         return result
     except (OSError, HTTPException):
@@ -322,8 +276,7 @@ def main():
     mode.add_argument("--prefer", choices=[k + "=" + v for k in PREFERENCES for v in ("on", "off")])
     p.add_argument("--source", help="Confirmed original source: " + GH + " or " + HUB)
     p.add_argument("--asked", action="store_true", help="Explicit user query, bypass the cache interval")
-    p.add_argument("--site", action="store_true", help="Only after the Ye1 website feeds are officially enabled")
-    p.add_argument("--catalog", action="store_true", help="Read the enabled public catalog, not a release")
+    p.add_argument("--site", action="store_true", help="Use the version manifest only after official activation")
     print(json.dumps(run(p.parse_args()), ensure_ascii=not sys.stdout.encoding.lower().startswith("utf")))
 
 
