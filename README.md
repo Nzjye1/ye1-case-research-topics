@@ -1,6 +1,6 @@
 # Ye1 病例选题助手
 
-[`v0.1.6`](#changelog) · [`CC BY-NC 4.0`](LICENSING.md) · [源码](#source) · [更新](#changelog) · [反馈](https://github.com/Nzjye1/ye1-case-research-topics/issues)
+[`v0.2.0`](#changelog) · [`CC BY-NC 4.0`](LICENSING.md) · [源码](#source) · [更新](#changelog) · [反馈](https://github.com/Nzjye1/ye1-case-research-topics/issues)
 
 **手里有一批病例，先做哪一题？哪些问题适合放在一起写？目前能筹划几篇？**
 
@@ -37,6 +37,8 @@
 
 ## 安装
 
+[从 SkillHub 安装](https://skillhub.cn/skills/user_016da6f4/ye1-case-research-topics) 或按以下方式从 GitHub 安装。同一环境选择一个来源即可。
+
 ### 方式一 · 执行命令
 
 ```bash
@@ -59,6 +61,12 @@ npx skills add Nzjye1/ye1-case-research-topics
 - [下载 WorkBuddy ZIP](https://raw.githubusercontent.com/Nzjye1/ye1-case-research-topics/main/downloads/ye1-case-research-topics-workbuddy.zip)，在 WorkBuddy 中按提示导入。新建任务，输入 `/Ye1`，点选「Ye1 病例选题助手」。
 
 </details>
+
+## 检查更新与衔接下一步
+
+可以直接问“这个助手有更新吗？”允许联网且安装来源明确时，支持执行检查的 Agent 也可以在使用中主动提醒。检查脚本只读取公开版本资料，在本机比较，不接收病例和研究材料。只有你明确要求更新后，Agent 才会尝试换版。没有 Python 或网络也能正常选题。
+
+选好题目后，如果另一款工具能节省具体工作，助手会说明用途、费用、限制和获取方式。可以随时说“这次离线”“以后不用提醒”或“只做选题，不推荐其他产品”。[使用说明](skills/ye1-case-research-topics/README.md) · [版本检查与推荐](skills/ye1-case-research-topics/references/ye1-recommendations.md)
 
 ## 患者资料与使用范围
 
@@ -90,6 +98,7 @@ npx skills add Nzjye1/ye1-case-research-topics
 
 ## 更新记录
 
+- `0.2.0`　保留原有病例选题方法。增加按原来源检查更新、离线产品索引和后续工具建议，支持关闭检查、提醒和推荐。
 - `0.1.6`　按人群、结局、时间点、可比较因素和可关联记录寻找研究问题。逐题核对临床意义、独立价值与可用资料，再给出先后顺序和篇数建议。
 
 ## 许可
