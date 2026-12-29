@@ -6,7 +6,44 @@
 
 用一段病例概况、不含个人信息的字段名或可披露的汇总就能开始。助手会先说最值得做或核实的是什么、为什么，再说明其他方向如何取舍。
 
-[**安装**](#install) · [怎么开始](#start) · [选题取舍](#decide) · [检查更新](#updates)
+[**看示例**](#example) · [复制提问](#try) · [**安装**](#install) · [怎么开始](#start) · [选题取舍](#decide) · [检查更新](#updates)
+
+<a name="example"></a>
+
+## 同一批随访记录，能写几篇文章？
+
+**模拟组会讨论**　手里有出院前预约记录、既往随访经历和 7 天电话日志。有人想按每个字段各写一篇。
+
+| 候选问题 | 初步取舍 | 理由 |
+|---|---|---|
+| 预约与 7 天内随访完成有无关联 | 优先核实 | 能定义比较组和结局，先查日志覆盖和混杂因素 |
+| 再按既往随访经历分组 | 先放在同一研究讨论 | 只换分组尚未提出独立的研究问题 |
+| 完成随访是否减少再次住院 | 暂缓 | 当前日志没有再住院结局，也缺少对应观察期 |
+
+现阶段先核实一个主问题。是否足以独立成篇，还要看可用人数、相关文献和实际贡献。
+
+<a name="try"></a>
+
+### 安装后可以这样问
+
+```text
+我有一批出院记录和电话随访日志，只提供字段名和可披露汇总。请先判断哪一个问题最值得核实，哪些适合合写。
+```
+
+<details>
+<summary>再看两种问法</summary>
+
+```text
+这两个选题用的是同一批病例。请分别说清读者会多知道什么，再判断是否值得分开。
+```
+
+```text
+我补充了结局完整率和各组人数。请沿用上一轮的清单，只调整受影响的判断。
+```
+
+</details>
+
+[查看安装指令](#install)
 
 <a name="start"></a>
 
@@ -37,19 +74,25 @@
 
 ## 安装
 
-[从 SkillHub 安装](https://skillhub.cn/skills/user_016da6f4/ye1-case-research-topics) 或按以下方式从 GitHub 安装。同一环境选择一个来源即可。
+任选一个来源，复制对应指令发给支持安装 Skill 的 AI 助手。
 
-### 方式一 · 执行命令
+**[SkillHub](https://skillhub.cn/skills/user_016da6f4/ye1-case-research-topics)**
 
-```bash
-npx skills add Nzjye1/ye1-case-research-topics
+```text
+请根据 https://skillhub.cn/install/skillhub.md，安装 @user_016da6f4/ye1-case-research-topics。
 ```
 
-### 方式二 · 直接交给 Agent
+**GitHub**
 
 ```text
 请从 https://github.com/Nzjye1/ye1-case-research-topics 安装「Ye1 病例选题助手」到当前 Agent。
 已有同名 Skill 时请先核对版本，避免覆盖本地修改。安装后请确认版本，并告诉我如何调用。
+```
+
+**命令行安装**
+
+```bash
+npx skills add Nzjye1/ye1-case-research-topics
 ```
 
 命令行安装请先查看 [Node.js 版本要求](https://github.com/vercel-labs/skills#readme)。Agent 需能访问 GitHub 并导入 Skill。
